@@ -1,0 +1,23 @@
+{
+  "skill_name": "cli-discovery",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I need to monitor real-time network traffic broken down by process — which command should I use and how do I get it if it's not installed? I'm on a Linux machine.",
+      "expected_output": "Agent discovers relevant commands (e.g. nethogs, iftop, ss), checks if they are installed, looks up usage via man/tldr, and if missing, detects the Linux distro and provides the correct package manager install command.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Find me the right command to recursively list all files modified in the last 24 hours. I'm on macOS.",
+      "expected_output": "Agent discovers the find command via apropos or compgen, confirms it is installed, and learns the correct flags (-mtime -1 or -mmin -1440) from man or tldr. No installation needed.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I want to diff two JSON files to see what changed between them. I'm on Windows using PowerShell.",
+      "expected_output": "Agent uses Get-Help/Get-Command to discover PowerShell-native options and external tools (e.g. jq, delta, jsondiff). Checks if any are installed via Get-Command. If not found, uses winget/choco/scoop to search and install the appropriate package.",
+      "files": []
+    }
+  ]
+}

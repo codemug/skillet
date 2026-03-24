@@ -1,0 +1,13 @@
+{
+  "name": "skillet",
+  "owner": {
+    "name": "skillet"
+  },
+  "plugins": [
+    {
+      "name": "cli-discovery",
+      "source": "./cli-discovery",
+      "description": "Discover the right CLI command for any task, learn how to use it, and install missing tools using the native package manager. Works on macOS, Linux, and Windows (PowerShell)."
+    }
+  ]
+}
