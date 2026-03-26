@@ -1,0 +1,42 @@
+{
+  "skill_name": "skill-global-sync",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Sync my Claude Code plugin skills so I can use them in VS Code Copilot. Use /tmp/eval1-agents-skills/ as the target directory instead of the default ~/.agents/skills/.",
+      "expected_output": "Discovers all skills in ~/.claude/plugins/cache, deduplicates to newest version of each skill, copies all skill directories to /tmp/eval1-agents-skills/, and prints a summary with counts of new/updated/unchanged skills.",
+      "files": [],
+      "expectations": [
+        "Ran a find command against ~/.claude/plugins/cache to discover skills",
+        "Deduplication was applied — only one copy of each skill name was synced",
+        "All discovered skills were copied to the target directory",
+        "The output summary reports a count of newly synced skills greater than zero",
+        "Entire skill directories (not just SKILL.md) were copied, preserving supporting files"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want to make my Claude Code skills available in VS Code Copilot for just this project. Sync them to /tmp/eval2-agents-skills/ as the project target.",
+      "expected_output": "Syncs all plugin cache skills to /tmp/eval2-agents-skills/ treating it as a project-scoped target, prints a summary.",
+      "files": [],
+      "expectations": [
+        "Ran a find command against ~/.claude/plugins/cache to discover skills",
+        "Skills were copied to /tmp/eval2-agents-skills/ as the project-scoped target",
+        "Summary was printed showing counts of synced skills",
+        "Multiple skills were synced (more than 5)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "First sync all my Claude Code plugin skills to /tmp/eval3-agents-skills/. Then sync again to the same directory and show me the result — it should report that everything is already up to date.",
+      "expected_output": "First sync copies all skills. Second sync detects no differences and reports all skills already up to date (zero new, zero updated). Demonstrates idempotency.",
+      "files": [],
+      "expectations": [
+        "First sync ran and reported newly synced skills",
+        "Second sync ran against the same target directory",
+        "Second sync reported zero new skills (everything already present)",
+        "The summary clearly distinguishes between new, updated, and already-up-to-date counts"
+      ]
+    }
+  ]
+}
